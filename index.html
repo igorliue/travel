@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宜蘭三天兩夜行程規劃</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5fbff;
+      --card: #ffffff;
+      --primary: #1572a1;
+      --primary-soft: #dff3ff;
+      --accent: #ffb703;
+      --text: #17324d;
+      --muted: #5f7288;
+      --border: #d7e6f1;
+      --shadow: 0 10px 30px rgba(25, 72, 112, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Noto Sans TC", sans-serif;
+      background: linear-gradient(180deg, #eef8ff 0%, #fdfefe 100%);
+      color: var(--text);
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(21,114,161,0.95), rgba(74, 170, 210, 0.9));
+      color: white;
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .hero p {
+      margin: 0;
+      line-height: 1.7;
+      max-width: 720px;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      padding: 24px;
+      position: sticky;
+      top: 16px;
+    }
+
+    h2, h3 {
+      margin-top: 0;
+    }
+
+    .section + .section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    select, button {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      font: inherit;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border: none;
+      color: #4d3400;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    .summary {
+      background: var(--primary-soft);
+      border-radius: 18px;
+      padding: 14px 16px;
+      line-height: 1.7;
+      color: #18496a;
+      margin-top: 18px;
+    }
+
+    .result {
+      padding: 24px;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: #eef7fc;
+      color: var(--primary);
+      border: 1px solid #cae6f5;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .day-card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #fbfeff 100%);
+    }
+
+    .day-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .spot-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .spot {
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      background: #fffdf5;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .spot strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .tips {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #f8fbfd;
+      border: 1px solid var(--border);
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      line-height: 1.7;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        position: static;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>宜蘭三天兩夜行程規劃器</h1>
+      <p>
+        依照你的旅遊風格，快速組合適合的宜蘭三天兩夜路線。可選擇旅遊偏好、同行對象、預算與交通方式，畫面會即時產生建議行程與提醒。
+      </p>
+    </section>
+
+    <main class="layout">
+      <aside class="card panel">
+        <h2>行程選擇</h2>
+
+        <div class="section">
+          <h3>旅遊主題</h3>
+          <div class="chips" id="themeChips"></div>
+        </div>
+
+        <div class="section">
+          <h3>同行對象</h3>
+          <div class="chips" id="groupChips"></div>
+        </div>
+
+        <div class="section">
+          <h3>其他條件</h3>
+          <div class="row">
+            <label>
+              <span class="muted">預算</span>
+              <select id="budgetSelect"></select>
+            </label>
+            <label>
+              <span class="muted">交通方式</span>
+              <select id="transportSelect"></select>
+            </label>
+          </div>
+          <button class="primary" id="generateBtn">產生推薦行程</button>
+          <div class="summary" id="selectionSummary"></div>
+        </div>
+      </aside>
+
+      <section class="card result">
+        <div class="result-header">
+          <div>
+            <h2 id="planTitle">推薦行程</h2>
+            <div class="muted" id="planIntro"></div>
+          </div>
+          <div class="badges" id="planBadges"></div>
+        </div>
+
+        <div id="itinerary"></div>
+
+        <div class="tips">
+          <h3>旅行小提醒</h3>
+          <ul id="tipsList"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const options = {
+      themes: [
+        { id: 'nature', label: '山海療癒' },
+        { id: 'food', label: '美食慢旅' },
+        { id: 'family', label: '親子放電' },
+        { id: 'culture', label: '文青手作' }
+      ],
+      groups: [
+        { id: 'couple', label: '情侶' },
+        { id: 'friends', label: '朋友' },
+        { id: 'family', label: '家庭' },
+        { id: 'solo', label: '一人旅行' }
+      ],
+      budgets: [
+        { id: 'budget', label: '精省型（每人約 $4,500 內）' },
+        { id: 'standard', label: '舒適型（每人約 $7,000 內）' },
+        { id: 'premium', label: '享受型（每人約 $10,000+）' }
+      ],
+      transports: [
+        { id: 'train', label: '大眾運輸' },
+        { id: 'car', label: '自行開車' },
+        { id: 'mix', label: '火車 + 租車' }
+      ]
+    };
+
+    const plans = {
+      nature: {
+        title: '山海療癒系宜蘭三天兩夜',
+        intro: '結合礁溪放鬆、太平山森林景觀與海邊散步，適合想遠離城市節奏的你。',
+        days: [
+          {
+            title: 'Day 1｜礁溪暖身放鬆',
+            focus: '溫泉、咖啡、夜市',
+            spots: [
+              ['礁溪溫泉公園', '抵達後先泡足湯或安排湯屋，讓旅程從放鬆開始。'],
+              ['五峰旗瀑布', '午後輕鬆步道，感受山林溪谷景色。'],
+              ['礁溪市區咖啡 / 甜點店', '安排一間景觀或老宅咖啡店休息。'],
+              ['礁溪夜市或湯圍溝商圈', '晚餐可選蔥油餅、甕窯雞、花生捲冰淇淋。']
+            ]
+          },
+          {
+            title: 'Day 2｜太平山森林療癒',
+            focus: '森林、雲霧、溫泉',
+            spots: [
+              ['太平山國家森林遊樂區', '建議早起上山，避開午後起霧與人潮。'],
+              ['見晴懷古步道', '宜蘭經典森林鐵道景觀，步程輕鬆、拍照很美。'],
+              ['鳩之澤溫泉', '可煮溫泉蛋也能泡湯，適合作為下山前收尾。'],
+              ['羅東住宿', '晚間入住羅東，方便隔天銜接市區與海線。']
+            ]
+          },
+          {
+            title: 'Day 3｜海景收尾',
+            focus: '海邊、散步、伴手禮',
+            spots: [
+              ['外澳服務區 / 海灘', '看龜山島與海景，早晨散步很舒服。'],
+              ['伯朗咖啡城堡或頭城濱海咖啡', '安排海景早午餐。'],
+              ['蘭陽博物館', '若天氣炎熱或下雨，可轉入室內景點。'],
+              ['頭城老街伴手禮', '購買牛舌餅、蜜餞後返程。']
+            ]
+          }
+        ],
+        tips: [
+          '太平山山路較多彎，若容易暈車可提前備藥。',
+          '山區午後天氣變化快，建議攜帶薄外套與雨具。',
+          '若選擇大眾運輸，可優先改為礁溪與頭城沿線景點，減少拉車。'
+        ]
+      },
+      food: {
+        title: '美食慢旅系宜蘭三天兩夜',
+        intro: '以羅東、宜蘭市、頭城為主軸，邊吃邊逛，適合朋友或情侶輕鬆玩。',
+        days: [
+          {
+            title: 'Day 1｜羅東小吃巡禮',
+            focus: '夜市、在地小吃',
+            spots: [
+              ['羅東林業文化園區', '先散步拍照，為美食行程暖身。'],
+              ['羅東文化工場周邊咖啡店', '午後小憩，安排文青感行程。'],
+              ['羅東夜市', '推薦羊肉湯、包心粉圓、糕渣、三星蔥多種料理。'],
+              ['羅東住宿', '住夜市周邊最方便。']
+            ]
+          },
+          {
+            title: 'Day 2｜宜蘭市經典味道',
+            focus: '老店、甜點、伴手禮',
+            spots: [
+              ['幾米廣場', '早上先從市區地標拍照開始。'],
+              ['宜蘭設治紀念館 / 文學館周邊', '搭配老屋與綠蔭散步。'],
+              ['蒜味肉羹、北門綠豆沙、正常鮮肉小籠包', '安排一條美食路線集中吃。'],
+              ['東門夜市', '晚間第二輪小吃續攤。']
+            ]
+          },
+          {
+            title: 'Day 3｜頭城海味早午餐',
+            focus: '海鮮、咖啡、返程',
+            spots: [
+              ['烏石港', '看漁港與海景，適合吃海鮮早午餐。'],
+              ['頭城老街', '沿街找甜點、古早味點心。'],
+              ['伴手禮採買', '牛舌餅、奶凍捲、鴨賞都很適合帶回家。'],
+              ['返程', '下午前離開較能避開車潮。']
+            ]
+          }
+        ],
+        tips: [
+          '熱門小吃建議避開尖峰時段，或先抽號碼牌。',
+          '若重視住宿品質，建議第一晚住羅東、第二晚住宜蘭市。',
+          '可視口袋名單調整順序，避免同類型餐食過於集中。'
+        ]
+      },
+      family: {
+        title: '親子放電系宜蘭三天兩夜',
+        intro: '以農場、互動體驗與較高彈性的路線安排為主，適合帶小朋友出遊。',
+        days: [
+          {
+            title: 'Day 1｜動物互動日',
+            focus: '農場、餵食、草地活動',
+            spots: [
+              ['張美阿嬤農場或斑比山丘', '近距離接觸動物，孩子通常很喜歡。'],
+              ['午餐：農場周邊簡餐', '安排簡單、方便孩子接受的餐點。'],
+              ['冬山河親水公園', '午後騎車、散步，消耗體力。'],
+              ['羅東夜市', '晚餐選擇多，也方便依孩子狀況調整。']
+            ]
+          },
+          {
+            title: 'Day 2｜室內外搭配',
+            focus: 'DIY、雨備、親子設施',
+            spots: [
+              ['蜡藝蜡筆城堡或虎牌米粉觀光工廠', '有手作與參觀，適合半日停留。'],
+              ['宜蘭傳藝園區', '大人小孩都能逛，也可看表演。'],
+              ['親子民宿', '選有遊戲區或溜滑梯房型更加分。'],
+              ['晚餐：民宿烤肉或合菜', '減少移動，讓小孩早點休息。']
+            ]
+          },
+          {
+            title: 'Day 3｜輕鬆收心',
+            focus: '輕景點、伴手禮',
+            spots: [
+              ['幾米公園', '停留時間可長可短，適合回程前拍照。'],
+              ['窯烤山寨村或亞典蛋糕密碼館', '讓孩子補充點心，也可採買。'],
+              ['返程', '中午後出發，保留午睡與整理時間。']
+            ]
+          }
+        ],
+        tips: [
+          '親子行程建議每天保留 1 至 2 小時彈性時間。',
+          '若遇雨天，可優先轉往觀光工廠或室內手作。',
+          '住宿地點盡量固定同區，減少搬行李次數。'
+        ]
+      },
+      culture: {
+        title: '文青手作系宜蘭三天兩夜',
+        intro: '串連老宅、園區、書店與手作體驗，適合喜歡慢節奏與拍照的人。',
+        days: [
+          {
+            title: 'Day 1｜老城散策',
+            focus: '街區、展館、咖啡店',
+            spots: [
+              ['幾米廣場', '用輕鬆方式展開宜蘭市散步。'],
+              ['宜蘭文學館、設治紀念館', '感受舊城與歷史氣氛。'],
+              ['老宅咖啡 / 書店', '安排午後閱讀與休息時段。'],
+              ['東門夜市', '晚上用在地小吃結尾。']
+            ]
+          },
+          {
+            title: 'Day 2｜傳藝與手作',
+            focus: '園區、DIY、拍照',
+            spots: [
+              ['國立傳統藝術中心', '可安排半天以上，內容豐富。'],
+              ['手作體驗', '例如藍染、木作、印章等體驗活動。'],
+              ['冬山河周邊民宿', '住進風格民宿，延續旅遊氛圍。'],
+              ['晚餐：無菜單料理或在地餐廳', '提升整體旅行儀式感。']
+            ]
+          },
+          {
+            title: 'Day 3｜海線文藝收尾',
+            focus: '建築、海景、慢拍',
+            spots: [
+              ['蘭陽博物館', '建築與展覽都很值得停留。'],
+              ['頭城海景咖啡館', '拍照、放空，悠閒吃早午餐。'],
+              ['頭城老街', '最後再逛小店與買伴手禮。']
+            ]
+          }
+        ],
+        tips: [
+          '若想參加熱門手作課程，建議事先預約。',
+          '可以把住宿安排在冬山或五結，串接傳藝與海線都方便。',
+          '若喜歡拍照，早晨與傍晚光線通常最好。'
+        ]
+      }
+    };
+
+    const state = {
+      theme: 'nature',
+      group: 'couple',
+      budget: 'standard',
+      transport: 'mix'
+    };
+
+    const themeChips = document.getElementById('themeChips');
+    const groupChips = document.getElementById('groupChips');
+    const budgetSelect = document.getElementById('budgetSelect');
+    const transportSelect = document.getElementById('transportSelect');
+    const selectionSummary = document.getElementById('selectionSummary');
+    const planTitle = document.getElementById('planTitle');
+    const planIntro = document.getElementById('planIntro');
+    const planBadges = document.getElementById('planBadges');
+    const itinerary = document.getElementById('itinerary');
+    const tipsList = document.getElementById('tipsList');
+    const generateBtn = document.getElementById('generateBtn');
+
+    function renderChips(container, items, key) {
+      container.innerHTML = '';
+      items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = `chip ${state[key] === item.id ? 'active' : ''}`;
+        btn.textContent = item.label;
+        btn.type = 'button';
+        btn.addEventListener('click', () => {
+          state[key] = item.id;
+          renderControls();
+          renderPlan();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderSelect(select, items, key) {
+      select.innerHTML = items.map(item => `
+        <option value="${item.id}" ${item.id === state[key] ? 'selected' : ''}>${item.label}</option>
+      `).join('');
+
+      select.onchange = (event) => {
+        state[key] = event.target.value;
+        renderPlan();
+        renderControls();
+      };
+    }
+
+    function getLabel(items, id) {
+      return items.find(item => item.id === id)?.label || '';
+    }
+
+    function getBudgetText() {
+      if (state.budget === 'budget') return '建議以平價住宿、夜市與在地小吃為主。';
+      if (state.budget === 'premium') return '可加入景觀飯店、無菜單料理與私人湯屋體驗。';
+      return '以舒適住宿與熱門景點均衡安排，兼顧體驗與預算。';
+    }
+
+    function getTransportText() {
+      if (state.transport === 'train') return '優先安排火車站周邊與公車可達景點，減少山區與偏遠路線。';
+      if (state.transport === 'car') return '行程機動性最高，可完整跑山線、海線與農場路線。';
+      return '可先搭火車到礁溪或羅東，再租車銜接較遠景點。';
+    }
+
+    function getGroupText() {
+      const mapping = {
+        couple: '安排較多咖啡、景觀與放鬆感行程。',
+        friends: '節奏可更彈性，適合增加拍照、美食與夜間活動。',
+        family: '優先保留休息時間與室內備案。',
+        solo: '適合慢步調與可以自由調整停留時間的景點。'
+      };
+      return mapping[state.group];
+    }
+
+    function renderControls() {
+      renderChips(themeChips, options.themes, 'theme');
+      renderChips(groupChips, options.groups, 'group');
+      renderSelect(budgetSelect, options.budgets, 'budget');
+      renderSelect(transportSelect, options.transports, 'transport');
+      selectionSummary.innerHTML = `
+        <strong>目前設定：</strong><br>
+        主題：${getLabel(options.themes, state.theme)}<br>
+        同行：${getLabel(options.groups, state.group)}<br>
+        預算：${getLabel(options.budgets, state.budget)}<br>
+        交通：${getLabel(options.transports, state.transport)}
+      `;
+    }
+
+    function renderPlan() {
+      const plan = plans[state.theme];
+      planTitle.textContent = plan.title;
+      planIntro.textContent = `${plan.intro} ${getGroupText()} ${getBudgetText()} ${getTransportText()}`;
+
+      planBadges.innerHTML = [
+        getLabel(options.themes, state.theme),
+        getLabel(options.groups, state.group),
+        getLabel(options.budgets, state.budget),
+        getLabel(options.transports, state.transport)
+      ].map(text => `<span class="badge">${text}</span>`).join('');
+
+      itinerary.innerHTML = plan.days.map(day => `
+        <article class="day-card">
+          <div class="day-title">
+            <div>
+              <h3>${day.title}</h3>
+              <div class="muted">${day.focus}</div>
+            </div>
+          </div>
+          <div class="spot-list">
+            ${day.spots.map(([name, desc]) => `
+              <div class="spot">
+                <strong>${name}</strong>
+                <span>${desc}</span>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+
+      const mergedTips = [...plan.tips, getBudgetText(), getTransportText()];
+      tipsList.innerHTML = mergedTips.map(tip => `<li>${tip}</li>`).join('');
+    }
+
+    generateBtn.addEventListener('click', renderPlan);
+
+    renderControls();
+    renderPlan();
+  </script>
+</body>
+</html>
